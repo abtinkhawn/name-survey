@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل ادمین نظرسنجی</title>
+<style>:root{--bg:#faf7f2;--card:#fff;--ink:#2b2420;--mut:#7a6f66;--acc:#b93c0b;--acc2:#fbe9df;--line:#e6ded5;--ok:#2e7d4f;--g:#e3f3e8;--r:#fbe3df}@media (prefers-color-scheme:dark){:root{--bg:#1b1715;--card:#26201d;--ink:#f1ebe4;--mut:#a99c91;--acc:#ff9a52;--acc2:#3a2a20;--line:#3a322d;--ok:#6cc08d;--g:#1f3a2a;--r:#4a2622}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Vazir,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9;font-size:17px}#surveyView{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Vazir,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9;font-size:17px}
+#surveyView .wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+#surveyView .bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}
+#surveyView .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#surveyView .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+#surveyView h1{font-size:1.35rem;margin:.2em 0 .5em}
+#surveyView h2{font-size:1.1rem;margin:1.4em 0 .4em}
+#surveyView .name{font-size:2.6rem;text-align:center;font-weight:700;margin:.3em 0;color:var(--acc)}
+#surveyView .lat{direction:ltr;text-align:center;color:var(--mut);margin-top:-.6em}
+#surveyView .mut{color:var(--mut);font-size:.9rem}
+#surveyView .q{margin:1.2em 0 .3em;font-weight:600}
+#surveyView .scale{display:flex;gap:6px;direction:rtl}
+#surveyView .scale button{flex:1;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+#surveyView .scale button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#surveyView .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut);margin-top:2px}
+#surveyView .chips{display:flex;flex-wrap:wrap;gap:8px}
+#surveyView .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+#surveyView .chips button.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+#surveyView input[type=text],#surveyView textarea,#surveyView select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#surveyView textarea{min-height:90px}
+#surveyView .nav{display:flex;gap:10px;margin-top:22px}
+#surveyView .btn{flex:1;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#surveyView .btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);flex:0 0 90px}
+#surveyView .err{color:#c0392b;margin-top:10px;min-height:1.5em;font-size:.92rem}
+#surveyView .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#surveyView .ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.78rem}
+#adminView{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.8}
+#adminView .wrap{max-width:1000px;margin:0 auto;padding:16px}
+#adminView .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;overflow-x:auto}
+#adminView h1{font-size:1.3rem}
+#adminView h2{font-size:1.05rem;margin:.2em 0 .6em}
+#adminView table{border-collapse:collapse;width:100%;font-size:.92rem}
+#adminView th,#adminView td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+#adminView th{background:var(--bg)}
+#adminView td.l,#adminView th.l{text-align:right}
+#adminView .best{background:var(--g);font-weight:700}
+#adminView .worst{background:var(--r)}
+#adminView .mut{color:var(--mut);font-size:.88rem}
+#adminView textarea{width:100%;min-height:90px;font:inherit;direction:ltr;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+#adminView button,#adminView .file{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--acc);color:#fff;cursor:pointer}
+#adminView .warn{background:var(--r);padding:8px 12px;border-radius:8px}
+#adminView ul.w{columns:2;margin:0;padding-right:18px}#surveyView .wrap,#adminView .wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}#adminView .wrap{max-width:1000px}#adminView table{font-size:.92rem}#boot{padding:40px;text-align:center;color:var(--mut)}#adminView .tb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#adminView .btn2{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--acc);color:#fff;cursor:pointer}#adminView .wrap{max-width:1000px}</style>
+</head>
+<body>
+<div id="adminView"><div class="wrap">
+<h1>پنل ادمین: نتایج نظرسنجی نام</h1>
+<div id="gate" class="card"><h2>ورود</h2><p>رمز ادمین را وارد کنید.</p><input type="password" id="pw" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"><div class="tb"><button class="btn2" id="login">ورود</button></div><div id="lerr" class="mut"></div></div>
+<div id="dash" style="display:none">
+<p class="mut" id="mode"></p>
+<div class="card">
+  <h2>افزودن دستی (برای کدهایی که فرستاده‌اند)</h2>
+  <input type="file" id="f" multiple accept=".json,.txt">
+  <p><textarea id="paste" placeholder='{"v":1,...}'></textarea></p>
+  <div class="tb"><button class="btn2" id="go">افزودن</button> <button class="btn2" id="rf" style="background:var(--mut)">به‌روزرسانی</button> <button class="btn2" id="csv" style="background:var(--mut)">کپی جدول CSV</button> <button class="btn2" id="clr" style="background:#8a2b1a">پاک کردن همه پاسخ‌ها</button></div>
+  <div id="stat" class="mut"></div><textarea id="csvbox" readonly style="display:none;min-height:120px;margin-top:8px"></textarea>
+</div>
+<div id="res"></div>
+</div></div></div>
+<script src="config.js"></script>
+<script>(function(){
+var NAMES=[{id:'ghelegh',fa:'قِلِق',en:'Ghelegh'},{id:'ojagh',fa:'اجاق',en:'Ojagh'},{id:'gozin',fa:'گزین',en:'Gozin'},{id:'befarma',fa:'بفرما',en:'Befarma'}];
+var RT=[['sound','خوش‌آوا'],['say','راحت‌گفتن'],['mem','یادسپاری'],['warm','گرم و صمیمی'],['trust','اعتمادآور'],['simple','ساده']];
+var DF=[['modern','قدیمی (۱) ← امروزی (۵)'],['play','رسمی (۱) ← بازیگوش (۵)'],['big','محلی (۱) ← فراگیر (۵)']];
+var FOOD=['اپ آشپزی و دستور پخت','رستوران یا کافه','لوازم آشپزخانه','فروشگاه مواد غذایی'];
+var POS=['مهربان','باتجربه','صبور','قابل اعتماد','صمیمی'],NEG=['خشک و رسمی','پیچیده','لوس و بچگانه','شلوغ'];
+var DATA=[],last=null;
+function fa(x,d){if(x==null||isNaN(x))return '—';return String(Number(x).toFixed(d==null?2:d)).replace(/\d/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'[c]}).replace('.','٫')}
+function mean(a){a=a.filter(function(x){return typeof x==='number'});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
+function sd(a){a=a.filter(function(x){return typeof x==='number'});if(a.length<2)return null;var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1))}
+function se(a){var s=sd(a);return s==null?null:s/Math.sqrt(a.length)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,'').toLowerCase()}
+
+function parseAll(txt){
+  var out=[],i=0,depth=0,start=-1,inS=false,esc_=false;
+  for(i=0;i<txt.length;i++){var c=txt[i];
+    if(inS){if(esc_)esc_=false;else if(c==='\\')esc_=true;else if(c==='"')inS=false;continue}
+    if(c==='"'){inS=true;continue}
+    if(c==='{'){if(depth===0)start=i;depth++}
+    else if(c==='}'){depth--;if(depth===0&&start>-1){try{out.push(JSON.parse(txt.slice(start,i+1)))}catch(e){}start=-1}}}
+  return out}
+
+
+var KEY='',API=(window.NS_API||'');
+function statLine(extra){document.getElementById('stat').textContent=fa(DATA.length,0)+' پاسخ ثبت‌شده'+(extra||'')}
+async function api(path,opt){
+  opt=opt||{};opt.headers=Object.assign({'X-Admin-Key':KEY},opt.headers||{});
+  var r=await fetch(API+path,opt);var j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(r.status===403?'forbidden':'http '+r.status);return j}
+async function refresh(){
+  try{var j=await api('/results');
+    DATA=(j.votes||[]).filter(function(o){return o&&o.v===1&&o.A});
+    statLine(' (آخرین به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR')+')');show();return true}
+  catch(e){document.getElementById('mode').textContent=e.message==='forbidden'?'رمز اشتباه است.':'اتصال به سرور ممکن نشد: '+e.message;return false}}
+async function addTexts(txts){
+  var bad=0,add=0,seen={};DATA.forEach(function(d){seen[d.id]=1});
+  var list=[];txts.forEach(function(t){parseAll(t).forEach(function(o){
+    if(!o||o.v!==1||!o.A||!o.id){bad++;return}if(seen[o.id])return;seen[o.id]=1;list.push(o)})});
+  for(var i=0;i<list.length;i++){try{await api('/vote',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(list[i])});add++}catch(e){bad++}}
+  await refresh();statLine('، '+fa(add,0)+' تازه اضافه شد'+(bad?'، '+fa(bad,0)+' نامعتبر':''))}
+function readFiles(cb){
+  var txts=[document.getElementById('paste').value],fs=document.getElementById('f').files,pend=fs.length;
+  if(!pend)return cb(txts);
+  [].forEach.call(fs,function(f){var r=new FileReader();r.onload=function(){txts.push(r.result);if(--pend===0)cb(txts)};r.onerror=function(){if(--pend===0)cb(txts)};r.readAsText(f)})}
+document.getElementById('go').onclick=function(){readFiles(function(t){addTexts(t).then(function(){document.getElementById('paste').value=''})})};
+document.getElementById('rf').onclick=refresh;
+document.getElementById('clr').onclick=async function(){
+  if(!window.__c){window.__c=1;this.textContent='مطمئنید؟ دوباره بزنید تا همه پاک شود';return}
+  window.__c=0;this.textContent='پاک کردن همه پاسخ‌ها';
+  try{await api('/clear',{method:'POST'});DATA=[];show();statLine()}catch(e){document.getElementById('mode').textContent='پاک نشد: '+e.message}};
+document.getElementById('login').onclick=async function(){
+  KEY=document.getElementById('pw').value;
+  if(!API||API.indexOf('REPLACE')>-1){document.getElementById('lerr').textContent='آدرس سرور در config.js تنظیم نشده.';return}
+  var ok=await refresh();
+  if(ok){document.getElementById('gate').style.display='none';document.getElementById('dash').style.display='block';document.getElementById('mode').textContent='متصل. هر ۶۰ ثانیه خودکار به‌روز می‌شود.';setInterval(refresh,60000)}
+  else document.getElementById('lerr').textContent=document.getElementById('mode').textContent};
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('login').click()});
+function stats(){
+  var R={};
+  NAMES.forEach(function(n){
+    var a=DATA.map(function(d){return d.A[n.id]}).filter(Boolean),b=DATA.map(function(d){return d.B&&d.B[n.id]}).filter(Boolean);
+    var o={n:a.length,rt:{},df:{},idx:[]};
+    RT.forEach(function(r){o.rt[r[0]]=mean(a.map(function(x){return x.r&&x.r[r[0]]}))});
+    DF.forEach(function(r){o.df[r[0]]=mean(a.map(function(x){return x.d&&x.d[r[0]]}))});
+    o.idx=DATA.map(function(d){var x=d.A[n.id];if(!x||!x.r)return null;return mean(RT.map(function(r){return x.r[r[0]]}))}).filter(function(v){return v!=null});
+    o.idxM=mean(o.idx);o.idxSE=se(o.idx);
+    var lk={'خیلی':5,'نسبتاً':4,'نظری ندارم':3,'نسبتاً نه':2,'اصلاً':1};
+    o.like=mean(a.map(function(x){return lk[x.like]}));
+    o.likeTop=a.length?a.filter(function(x){return x.like==='خیلی'||x.like==='نسبتاً'}).length/a.length:null;
+    o.neg=a.filter(function(x){return x.neg==='بله'}).length;o.unsure=a.filter(function(x){return x.neg==='مطمئن نیستم'}).length;
+    o.negTxt=a.filter(function(x){return x.negtxt}).map(function(x){return x.negtxt});
+    o.assoc=a.map(function(x){return x.assoc}).filter(Boolean);
+    var rd={};a.forEach(function(x){if(x.read){var k=x.read.trim();rd[k]=(rd[k]||0)+1}});o.read=rd;
+    var cat={},food=0;a.forEach(function(x){var f=false;(x.cat||[]).forEach(function(c){cat[c]=(cat[c]||0)+1;if(FOOD.indexOf(c)>-1)f=true});if(f)food++});
+    o.cat=cat;o.food=a.length?food/a.length:null;
+    o.fit=mean(b.map(function(x){return x.fit}));o.inst=mean(b.map(function(x){return x.install}));
+    o.fitSE=se(b.map(function(x){return x.fit}));
+    var pc={};b.forEach(function(x){(x.pers||[]).forEach(function(p){pc[p]=(pc[p]||0)+1})});o.pers=pc;
+    o.pos=0;o.negp=0;Object.keys(pc).forEach(function(p){if(POS.indexOf(p)>-1)o.pos+=pc[p];if(NEG.indexOf(p)>-1)o.negp+=pc[p]});
+    o.notes=b.map(function(x){return x.note}).filter(Boolean);
+    var rk=[],first=0,lastc=0;DATA.forEach(function(d){var c=d.C||{};['r1','r2','r3','r4'].forEach(function(k,i){if(c[k]===n.id){rk.push(i+1);if(i===0)first++;if(i===3)lastc++}})});
+    o.rank=mean(rk);o.first=first;o.last=lastc;o.rankN=rk.length;
+    var ua=0,ai=0,nn=0;DATA.forEach(function(d){var rc=d.recall||{};nn++;if(rc.free&&norm(rc.free).indexOf(norm(n.fa))>-1||rc.free&&norm(rc.free).indexOf(n.en.toLowerCase())>-1)ua++;if((rc.aided||[]).indexOf(n.fa)>-1)ai++});
+    o.unaided=nn?ua/nn:null;o.aided=nn?ai/nn:null;
+    o.rankScore=o.rank==null?null:5-(o.rank-1)*4/3;
+    var parts=[o.idxM,o.fit,o.inst,o.rankScore].filter(function(v){return v!=null});o.comp=parts.length?mean(parts):null;
+    R[n.id]=o});
+  return R}
+function posEffect(){
+  var s=[[],[],[],[]];
+  DATA.forEach(function(d){(d.orderA||[]).forEach(function(id,i){var x=d.A[id];if(x&&x.r){var m=mean(RT.map(function(r){return x.r[r[0]]}));if(m!=null)s[i].push(m)}})});
+  return s.map(mean)}
+function hl(vals,hi){var vv=vals.filter(function(v){return v!=null});if(vv.length<2)return vals.map(function(){return ''});var mx=Math.max.apply(0,vv),mn=Math.min.apply(0,vv);return vals.map(function(v){if(v==null||mx===mn)return '';return v===(hi?mx:mn)?'best':v===(hi?mn:mx)?'worst':''})}
+function row(label,vals,d,hi,fmt){var c=hl(vals,hi!==false);return '<tr><td class="l">'+label+'</td>'+vals.map(function(v,i){return '<td class="'+(hi===null?'':c[i])+'">'+(fmt?fmt(v):fa(v,d))+'</td>'}).join('')+'</tr>'}
+function head(){return '<tr><th class="l"></th>'+NAMES.map(function(n){return '<th>'+n.fa+'<br><span class="mut">'+n.en+'</span></th>'}).join('')+'</tr>'}
+function pct(v){return v==null?'—':fa(v*100,0)+'٪'}
+function topList(o,k){return Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,k).map(function(x){return esc(x)+' ('+fa(o[x],0)+')'}).join('، ')}
+function show(){
+  var el=document.getElementById('res');
+  if(!DATA.length){el.innerHTML='';return}
+  var R=stats(),ids=NAMES.map(function(n){return n.id}),g=function(f){return ids.map(function(i){return f(R[i])})};
+  var h='';
+  if(DATA.length<30)h+='<div class="card warn">تعداد پاسخ‌ها ('+fa(DATA.length,0)+') کمتر از ۳۰ است. اختلاف‌های کوچک را نشانه قطعی نگیرید؛ نتیجه فقط جهت‌دهنده است.</div>';
+  h+='<div class="card"><h2>خلاصه و نمره ترکیبی</h2><table>'+head()+
+   row('نمره ترکیبی (میانگین ۴ مؤلفه، از ۵)',g(function(o){return o.comp}),2)+
+   row('شاخص ویژگی‌ها، بخش بی‌جهت (میانگین ۶ مقیاس)',g(function(o){return o.idxM}),2)+
+   row('± خطای معیار این شاخص',g(function(o){return o.idxSE}),2,null)+
+   row('تناسب با اپ آشپزی/خانواده (بخش جهت‌دار)',g(function(o){return o.fit}),2)+
+   row('تمایل به نصب',g(function(o){return o.inst}),2)+
+   row('نمره از رتبه‌بندی نهایی (از ۵)',g(function(o){return o.rankScore}),2)+
+   '</table><p class="mut">نمره ترکیبی ساده است: میانگین چهار عدد بالا. وزن‌ها مساوی‌اند؛ اگر یک معیار برایتان مهم‌تر است خودتان آن ردیف را ببینید.</p></div>';
+  h+='<div class="card"><h2>مقایسه نهایی (بخش C)</h2><table>'+head()+
+   row('میانگین رتبه (۱ بهتر)',g(function(o){return o.rank}),2,false)+
+   row('تعداد رتبه اول',g(function(o){return o.first}),0)+
+   row('تعداد رتبه آخر',g(function(o){return o.last}),0,false)+'</table></div>';
+  h+='<div class="card"><h2>ویژگی‌ها (بخش A، بدون دانستن موضوع)</h2><table>'+head()+
+   RT.map(function(r){return row(r[1],g(function(o){return o.rt[r[0]]}),2)}).join('')+
+   DF.map(function(r){return row(r[1],g(function(o){return o.df[r[0]]}),2,null)}).join('')+
+   row('درصد «خیلی/نسبتاً» دوست‌داشتنی',g(function(o){return o.likeTop}),0,true,pct)+
+   row('«چیز منفی یادم می‌آورد» (بله)',g(function(o){return o.neg}),0,false)+
+   row('«مطمئن نیستم»',g(function(o){return o.unsure}),0,null)+'</table></div>';
+  h+='<div class="card"><h2>حوزه‌ای که ذهن می‌رود (بخش A، قبل از توضیح)</h2><table>'+head()+
+   row('٪ که حداقل یک حوزه غذا و آشپزی انتخاب کردند',g(function(o){return o.food}),0,true,pct)+
+   '<tr><td class="l">پرتکرارترین حوزه‌ها</td>'+g(function(o){return '<td class="l">'+topList(o.cat,4)+'</td>'}).join('').replace(/<td class="l"><td/g,'<td').replace(/<\/td><\/td>/g,'</td>')+'</tr></table><p class="mut">اگر نامی بدون هیچ جهتی به آشپزی نرسد، نشانه این نیست که بد است؛ ولی یعنی باید حوزه‌اش را با لوگو و جمله توضیحی نشان بدهیم.</p></div>';
+  h+='<div class="card"><h2>خواندن و تلفظ</h2><table>'+head()+'<tr><td class="l">پاسخ‌ها (تعداد)</td>'+g(function(o){return '<td class="l">'+(topList(o.read,8)||'—')+'</td>'}).join('')+'</tr></table><p class="mut">برای «قِلِق» ببینید چند نفر «قَلَق» خوانده‌اند.</p></div>';
+  h+='<div class="card"><h2>شخصیت (بخش B)</h2><table>'+head()+
+   row('تعداد صفت‌های مثبت (مهربان، باتجربه، صبور، قابل اعتماد، صمیمی)',g(function(o){return o.pos}),0)+
+   row('تعداد صفت‌های منفی (خشک، پیچیده، لوس، شلوغ)',g(function(o){return o.negp}),0,false)+
+   '<tr><td class="l">همه صفت‌ها</td>'+g(function(o){return '<td class="l">'+topList(o.pers,6)+'</td>'}).join('')+'</tr></table></div>';
+  h+='<div class="card"><h2>یادآوری</h2><table>'+head()+
+   row('یادآوری آزاد (نام را خودش نوشت)',g(function(o){return o.unaided}),0,true,pct)+
+   row('یادآوری با فهرست',g(function(o){return o.aided}),0,true,pct)+'</table></div>';
+  var pe=posEffect();
+  h+='<div class="card"><h2>اثر ترتیب نمایش</h2><p>میانگین شاخص ویژگی‌ها به‌ترتیب نمایش (اول تا چهارم): '+pe.map(function(v){return fa(v,2)}).join(' ، ')+'</p><p class="mut">اگر این اعداد با ترتیب خیلی فرق می‌کنند، یعنی ترتیب روی نمره‌ها اثر دارد؛ چون ترتیب برای هر نفر تصادفی بود، اثرش روی مقایسه چهار نام تا حدی خنثی می‌شود.</p></div>';
+  h+='<div class="card"><h2>متن‌های آزاد</h2>'+NAMES.map(function(n){var o=R[n.id];return '<h3>'+n.fa+'</h3><b>تداعی‌ها:</b> <ul class="w">'+o.assoc.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>'+(o.negTxt.length?'<b>منفی/شبیه برند:</b> <ul class="w">'+o.negTxt.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')+(o.notes.length?'<b>توضیحات:</b> <ul class="w">'+o.notes.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')}).join('')+
+   '<h3>دلیل‌های رتبه‌بندی</h3><ul>'+DATA.map(function(d){return d.C&&d.C.why?'<li>'+esc(d.C.why)+'</li>':''}).join('')+'</ul><h3>پیشنهاد نام</h3><ul>'+DATA.map(function(d){return d.C&&d.C.alt?'<li>'+esc(d.C.alt)+'</li>':''}).join('')+'</ul></div>';
+  var seg=segTable();h+=seg;
+  el.innerHTML=h}
+function segTable(){
+  var ages={};DATA.forEach(function(d){var a=(d.D||{}).age||'؟';ages[a]=(ages[a]||0)+1});
+  var h='<div class="card"><h2>پراکندگی شرکت‌کنندگان</h2><p>سن: '+Object.keys(ages).map(function(k){return esc(k)+' ('+fa(ages[k],0)+')'}).join('، ')+'</p>';
+  var gd={};DATA.forEach(function(d){var a=(d.D||{}).gender||'نگفته';gd[a]=(gd[a]||0)+1});
+  h+='<p>جنسیت: '+Object.keys(gd).map(function(k){return esc(k)+' ('+fa(gd[k],0)+')'}).join('، ')+'</p>';
+  // رتبه اول به تفکیک زن/مرد
+  h+='<p class="mut">تفکیک رتبه اول بر اساس جنسیت (فقط وقتی هر گروه چند نفر دارد قابل اتکاست):</p><table><tr><th class="l">گروه</th>'+NAMES.map(function(n){return '<th>'+n.fa+'</th>'}).join('')+'</tr>';
+  ['زن','مرد'].forEach(function(g){var sub=DATA.filter(function(d){return (d.D||{}).gender===g});h+='<tr><td class="l">'+g+' ('+fa(sub.length,0)+')</td>'+NAMES.map(function(n){return '<td>'+fa(sub.filter(function(d){return d.C&&d.C.r1===n.id}).length,0)+'</td>'}).join('')+'</tr>'});
+  return h+'</table></div>'}
+document.getElementById('csv').onclick=function(){
+  if(!DATA.length)return;
+  var head=['id','age','gender','apps','orderA'];NAMES.forEach(function(n){RT.forEach(function(r){head.push(n.id+'_'+r[0])});DF.forEach(function(r){head.push(n.id+'_'+r[0])});head.push(n.id+'_like',n.id+'_neg',n.id+'_assoc',n.id+'_read',n.id+'_fit',n.id+'_install',n.id+'_rank')});
+  var rows=[head];
+  DATA.forEach(function(d){var D=d.D||{},r=[d.id,D.age,D.gender,D.apps,(d.orderA||[]).join('>')];
+    NAMES.forEach(function(n){var x=d.A[n.id]||{},b=(d.B||{})[n.id]||{},c=d.C||{};
+      RT.forEach(function(q){r.push((x.r||{})[q[0]])});DF.forEach(function(q){r.push((x.d||{})[q[0]])});
+      var rk='';['r1','r2','r3','r4'].forEach(function(k,i){if(c[k]===n.id)rk=i+1});
+      r.push(x.like,x.neg,x.assoc,x.read,b.fit,b.install,rk)});rows.push(r)});
+  var csv='\ufeff'+rows.map(function(r){return r.map(function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
+  var box=document.getElementById('csvbox');box.value=csv;box.style.display='block';box.select();
+  try{if(navigator.clipboard)navigator.clipboard.writeText(csv)}catch(e){}
+  document.getElementById('stat').textContent='جدول CSV در کادر پایین آمد و کپی شد؛ در Excel یا Google Sheets بچسبانید.'};
+
+
+})();</script>
+</body></html>

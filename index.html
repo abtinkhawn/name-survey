@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظرسنجی کوتاه درباره چند نام</title>
+<style>:root{--bg:#faf7f2;--card:#fff;--ink:#2b2420;--mut:#7a6f66;--acc:#b93c0b;--acc2:#fbe9df;--line:#e6ded5;--ok:#2e7d4f;--g:#e3f3e8;--r:#fbe3df}@media (prefers-color-scheme:dark){:root{--bg:#1b1715;--card:#26201d;--ink:#f1ebe4;--mut:#a99c91;--acc:#ff9a52;--acc2:#3a2a20;--line:#3a322d;--ok:#6cc08d;--g:#1f3a2a;--r:#4a2622}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Vazir,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9;font-size:17px}#surveyView{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Vazir,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9;font-size:17px}
+#surveyView .wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+#surveyView .bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}
+#surveyView .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#surveyView .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+#surveyView h1{font-size:1.35rem;margin:.2em 0 .5em}
+#surveyView h2{font-size:1.1rem;margin:1.4em 0 .4em}
+#surveyView .name{font-size:2.6rem;text-align:center;font-weight:700;margin:.3em 0;color:var(--acc)}
+#surveyView .lat{direction:ltr;text-align:center;color:var(--mut);margin-top:-.6em}
+#surveyView .mut{color:var(--mut);font-size:.9rem}
+#surveyView .q{margin:1.2em 0 .3em;font-weight:600}
+#surveyView .scale{display:flex;gap:6px;direction:rtl}
+#surveyView .scale button{flex:1;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+#surveyView .scale button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#surveyView .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut);margin-top:2px}
+#surveyView .chips{display:flex;flex-wrap:wrap;gap:8px}
+#surveyView .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+#surveyView .chips button.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+#surveyView input[type=text],#surveyView textarea,#surveyView select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#surveyView textarea{min-height:90px}
+#surveyView .nav{display:flex;gap:10px;margin-top:22px}
+#surveyView .btn{flex:1;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#surveyView .btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);flex:0 0 90px}
+#surveyView .err{color:#c0392b;margin-top:10px;min-height:1.5em;font-size:.92rem}
+#surveyView .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#surveyView .ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.78rem}
+#adminView{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.8}
+#adminView .wrap{max-width:1000px;margin:0 auto;padding:16px}
+#adminView .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;overflow-x:auto}
+#adminView h1{font-size:1.3rem}
+#adminView h2{font-size:1.05rem;margin:.2em 0 .6em}
+#adminView table{border-collapse:collapse;width:100%;font-size:.92rem}
+#adminView th,#adminView td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+#adminView th{background:var(--bg)}
+#adminView td.l,#adminView th.l{text-align:right}
+#adminView .best{background:var(--g);font-weight:700}
+#adminView .worst{background:var(--r)}
+#adminView .mut{color:var(--mut);font-size:.88rem}
+#adminView textarea{width:100%;min-height:90px;font:inherit;direction:ltr;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+#adminView button,#adminView .file{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--acc);color:#fff;cursor:pointer}
+#adminView .warn{background:var(--r);padding:8px 12px;border-radius:8px}
+#adminView ul.w{columns:2;margin:0;padding-right:18px}#surveyView .wrap,#adminView .wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}#adminView .wrap{max-width:1000px}#adminView table{font-size:.92rem}#boot{padding:40px;text-align:center;color:var(--mut)}#adminView .tb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#adminView .btn2{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--acc);color:#fff;cursor:pointer}</style>
+</head>
+<body>
+<div id="surveyView" style="display:block">
+<div class="wrap">
+    <div class="bar"><i id="prog"></i></div>
+  <div class="card" id="app"></div>
+</div></div>
+
+<script>(function(){
+"use strict";
+
+
+/* ===== تنظیمات ===== */
+var NAMES=[
+ {id:'ghelegh',fa:'قِلِق',en:'Ghelegh'},
+ {id:'ojagh',fa:'اجاق',en:'Ojagh'},
+ {id:'gozin',fa:'گزین',en:'Gozin'},
+ {id:'befarma',fa:'بفرما',en:'Befarma'}
+];
+var DECOYS=['نمکدون','دیگچه','آروم‌پز'];
+var RATINGS=[['sound','این نام در گوش خوش‌آواست'],['say','گفتنش راحت است'],['mem','به‌خاطر سپردنش آسان است'],['warm','حس گرم و صمیمی می‌دهد'],['trust','حس اعتماد می‌دهد'],['simple','ساده است']];
+var DIFFS=[['modern','قدیمی','امروزی'],['play','جدی و رسمی','شاد و بازیگوش'],['big','کوچک و محلی','بزرگ و فراگیر']];
+var CATS=['اپ آشپزی و دستور پخت','رستوران یا کافه','لوازم آشپزخانه','فروشگاه مواد غذایی','بانک یا خدمات مالی','باشگاه یا تناسب‌اندام','آموزش آنلاین','سفر و گردشگری','خدمات خانگی و نظافت','فروشگاه پوشاک','سرگرمی و بازی','پزشکی و سلامت','موسیقی یا فیلم','حمل‌ونقل','نمی‌دانم / هیچ‌کدام'];
+var PERS=['مهربان','باتجربه','صبور','قابل اعتماد','صمیمی','خشک و رسمی','پیچیده','لوس و بچگانه','شلوغ','شیک','سنتی','امروزی'];
+var AGES=['زیر ۲۰','۲۰ تا ۲۹','۳۰ تا ۳۹','۴۰ تا ۴۹','۵۰ تا ۵۹','۶۰ و بالاتر'];
+var COOK=['خودم بیشتر آشپزی می‌کنم','همسر یا شریک زندگی‌ام','مادر یا پدرم','هر کس به نوبت','بیشتر غذای آماده یا بیرون','تقریباً آشپزی نمی‌کنم'];
+var APPS=['هیچ‌وقت','یک‌بار امتحان کرده‌ام','گاهی','تقریباً هر هفته'];
+
+/* ===== ابزار ===== */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rid(){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+var S={v:1,id:rid(),A:{},B:{},recall:{},C:{},D:{},orderA:[],orderB:[],sec:{}};
+NAMES.forEach(function(n){S.A[n.id]={r:{},d:{},cat:[]};S.B[n.id]={pers:[]}});
+function byId(id){return NAMES.filter(function(n){return n.id===id})[0]}
+function get(p){var o=S,k=p.split('.');for(var i=0;i<k.length;i++){if(o==null)return;o=o[k[i]]}return o}
+function put(p,v){var o=S,k=p.split('.');for(var i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]]}o[k[k.length-1]]=v}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ===== ساخت اجزا ===== */
+function scale(path,label,lo,hi){
+  var cur=get(path),h='<div class="q">'+label+'</div><div class="scale" data-path="'+path+'">';
+  for(var i=1;i<=5;i++)h+='<button type="button" data-val="'+i+'" class="'+(cur===i?'on':'')+'">'+fa(i)+'</button>';
+  h+='</div><div class="ends"><span>'+(lo||'اصلاً موافق نیستم')+'</span><span>'+(hi||'کاملاً موافقم')+'</span></div>';
+  return h}
+function chips(path,label,list,hint){
+  var cur=get(path)||[],h='<div class="q">'+label+(hint?' <span class="mut">'+hint+'</span>':'')+'</div><div class="chips" data-multi="'+path+'">';
+  list.forEach(function(t){h+='<button type="button" data-val="'+esc(t)+'" class="'+(cur.indexOf(t)>-1?'on':'')+'">'+esc(t)+'</button>'});
+  return h+'</div>'}
+function single(path,label,list){
+  var cur=get(path),h='<div class="q">'+label+'</div><div class="chips" data-single="'+path+'">';
+  list.forEach(function(t){h+='<button type="button" data-val="'+esc(t)+'" class="'+(cur===t?'on':'')+'">'+esc(t)+'</button>'});
+  return h+'</div>'}
+function text(path,label,ph,area){
+  var v=esc(get(path)||'');
+  return '<div class="q">'+label+'</div>'+(area?'<textarea data-text="'+path+'" placeholder="'+(ph||'')+'">'+v+'</textarea>':'<input type="text" data-text="'+path+'" placeholder="'+(ph||'')+'" value="'+v+'">')}
+
+/* ===== صفحه‌ها ===== */
+var pages=[];
+function build(){
+  S.orderA=shuffle(NAMES.map(function(n){return n.id}));
+  S.orderB=shuffle(NAMES.map(function(n){return n.id}));
+  pages=[];
+  pages.push({k:'intro',html:function(){return '<h1>نظرسنجی کوتاه (حدود ۷ دقیقه)</h1><p>چند نام پیشنهادی داریم و می‌خواهیم بدانیم شما از شنیدن‌شان چه حسی می‌گیرید. <b>جواب درست یا غلط وجود ندارد</b>؛ فقط برداشت اول و صادقانه‌ی شما مهم است.</p><p class="mut">این نظرسنجی بی‌نام است: اسم، شماره یا ایمیل نمی‌پرسیم. پاسخ‌ها با یک شناسه تصادفی ذخیره می‌شود، نه با نام یا حساب شما. اگر ثبت خودکار انجام نشد، در پایان یک کد کوتاه می‌دهیم که برای ما می‌فرستید. سؤال‌هایی که کنارشان «اختیاری» نوشته شده را می‌توانید رد کنید.</p><p class="mut">لطفاً صفحه را نبندید یا تازه نکنید، چون پاسخ‌ها از بین می‌روند.</p>'},req:[]});
+  S.orderA.forEach(function(id,i){pages.push({k:'A',id:id,html:function(){return pageA(id,i)},req:reqA(id)})});
+  pages.push({k:'mid',html:function(){return '<h1>یک نکته درباره موضوع</h1><p>این نام‌ها برای <b>اپلیکیشنی برای مدیریت ساده‌تر آشپزی و تغذیه خانواده</b> در نظر گرفته شده‌اند: برنامه غذایی، فهرست خرید، دستور پخت و پیشنهاد غذا برای هر عضو خانواده.</p><p>حالا دوباره همان نام‌ها را می‌بینید و این بار با دانستن این موضوع نظر می‌دهید.</p>'},req:[]});
+  S.orderB.forEach(function(id,i){pages.push({k:'B',id:id,html:function(){return pageB(id,i)},req:reqB(id)})});
+  pages.push({k:'recall',html:pageRecall,req:['recall.aided']});
+  pages.push({k:'C',html:pageC,req:['C.r1','C.r2','C.r3','C.r4'],check:checkC});
+  pages.push({k:'D',html:pageD,req:['D.age','D.apps']});
+  pages.push({k:'end',html:pageEnd,req:[]});
+}
+function reqA(id){var r=['A.'+id+'.like','A.'+id+'.neg','A.'+id+'.catDone'];RATINGS.forEach(function(x){r.push('A.'+id+'.r.'+x[0])});DIFFS.forEach(function(x){r.push('A.'+id+'.d.'+x[0])});return r}
+function reqB(id){return ['B.'+id+'.fit','B.'+id+'.install','B.'+id+'.persDone']}
+function pageA(id,i){
+  var n=byId(id),b='A.'+id,h='<div class="mut">نام '+fa(i+1)+' از '+fa(4)+'</div><div class="name">'+n.fa+'</div>';
+  h+=text(b+'.assoc','اولین کلمه یا چیزی که با دیدن این نام به ذهنتان آمد؟','مثلاً یک کلمه یا یک تصویر');
+  h+=text(b+'.read','این نام را چطور می‌خوانید؟ (اگر لازم است با اعراب بنویسید)','');
+  RATINGS.forEach(function(x){h+=scale(b+'.r.'+x[0],x[1])});
+  DIFFS.forEach(function(x){h+='<div class="q">'+x[1]+' ‏↔‏ '+x[2]+'</div><div class="scale" data-path="'+b+'.d.'+x[0]+'">'+[1,2,3,4,5].map(function(v){return '<button type="button" data-val="'+v+'" class="'+(get(b+'.d.'+x[0])===v?'on':'')+'">'+fa(v)+'</button>'}).join('')+'</div><div class="ends"><span>'+x[1]+'</span><span>'+x[2]+'</span></div>'});
+  h+=chips(b+'.cat','این نام بیشتر به چه نوع کسب‌وکاری می‌خورد؟',CATS,'(هرچند مورد)');
+  h+=single(b+'.like','کلاً از این نام خوشتان می‌آید؟',['خیلی','نسبتاً','نظری ندارم','نسبتاً نه','اصلاً']);
+  h+=single(b+'.neg','چیز ناخوشایند یا منفی را به یادتان می‌آورد؟',['نه','بله','مطمئن نیستم']);
+  h+=text(b+'.negtxt','اگر بله: چه چیزی؟ یا شبیه چه برند یا نامی است؟ (اختیاری)','');
+  return h}
+function pageB(id,i){
+  var n=byId(id),b='B.'+id,h='<div class="mut">نام '+fa(i+1)+' از '+fa(4)+'</div><div class="name">'+n.fa+'</div>';
+  h+=scale(b+'.fit','این نام برای اپ مدیریت آشپزی و تغذیه خانواده مناسب است');
+  h+=chips(b+'.pers','اگر این اپ یک آدم بود، کدام صفت‌ها به او می‌خورد؟',PERS,'(هرچند مورد)');
+  h+=scale(b+'.install','اگر دوستی بگوید اپی با این نام ساخته‌اند، دلتان می‌خواهد نصبش کنید؟','اصلاً','حتماً');
+  h+=text(b+'.note','اگر چیزی هست که درباره این نام می‌خواهید بگویید (اختیاری)','',true);
+  return h}
+function pageRecall(){
+  var opts=shuffle(NAMES.map(function(n){return n.fa}).concat(DECOYS)).concat(['هیچ‌کدام']);
+  if(!S.recall.opts)S.recall.opts=opts;
+  var h='<h1>یک سؤال سریع</h1>';
+  h+=text('recall.free','از میان نام‌هایی که دیدید، هرکدام یادتان مانده را بنویسید (بدون نگاه کردن به بالا).','');
+  h+=chips('recall.aided','حالا از این فهرست، نام‌هایی را که دیدید علامت بزنید',S.recall.opts,'(اگر هیچ‌کدام یادتان نیست، «هیچ‌کدام» را بزنید)');
+  return h}
+function pageC(){
+  var h='<h1>مقایسه همه با هم</h1><p class="mut">همه نام‌ها را در این‌جا کنار هم ببینید.</p>';
+  h+='<div class="pair">'+shuffle(NAMES).map(function(n){return '<div style="text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px"><div style="font-size:1.6rem;color:var(--acc);font-weight:700">'+n.fa+'</div><div class="lat" style="margin:0">'+n.en+'</div></div>'}).join('')+'</div>';
+  var opts='<option value="">انتخاب کنید</option>'+NAMES.map(function(n){return '<option value="'+n.id+'">'+n.fa+' — '+n.en+'</option>'}).join('');
+  ['اول','دوم','سوم','چهارم'].forEach(function(t,i){
+    h+='<div class="q">رتبه '+t+(i==0?' (بهترین)':i==3?' (ضعیف‌ترین)':'')+'</div><select data-sel="C.r'+(i+1)+'">'+opts.replace('value="'+(get('C.r'+(i+1))||'-')+'"','value="'+get('C.r'+(i+1))+'" selected')+'</select>'});
+  h+=text('C.why','مهم‌ترین دلیل انتخاب اولتان و دلیل رتبه آخر؟','',true);
+  h+=text('C.alt','اگر نام بهتری به ذهنتان می‌رسد یا نکته‌ای دارید (اختیاری)','');
+  return h}
+function checkC(){var a=[get('C.r1'),get('C.r2'),get('C.r3'),get('C.r4')];var u={};for(var i=0;i<4;i++){if(u[a[i]])return 'هر نام را فقط یک‌بار می‌توانید انتخاب کنید.';u[a[i]]=1}return ''}
+function pageD(){
+  return '<h1>چند سؤال کلی</h1><p class="mut">فقط برای اینکه نتیجه را بر اساس گروه‌ها بسنجیم.</p>'+
+   single('D.age','رده سنی',AGES)+single('D.gender','جنسیت (اختیاری)',['زن','مرد','ترجیح می‌دهم نگویم'])+
+   chips('D.cook','در خانه شما چه کسی بیشتر آشپزی می‌کند؟',COOK,'(اختیاری، هرچند مورد)')+
+   single('D.apps','تا حالا از اپ‌های آشپزی یا تغذیه استفاده کرده‌اید؟',APPS)}
+function pageEnd(){
+  S.done=new Date().toISOString().slice(0,10);
+  var json=JSON.stringify(S);
+  return '<h1>تمام شد، ممنون 🌿</h1><p id="sub" class="mut"></p><div id="codebox" style="display:none"><p>لطفاً این کد را کپی کنید و برای ما بفرستید. در آن هیچ اطلاعات شخصی‌ای نیست؛ فقط یک شناسه تصادفی و پاسخ‌های شما.</p>'+
+   '<textarea id="out" class="ltr" readonly style="min-height:130px">'+esc(json)+'</textarea>'+
+   '<div class="nav"><button class="btn" id="cp">کپی کد</button></div><div class="err" id="msg" style="color:var(--ok)"></div></div>'}
+
+/* ===== جریان ===== */
+var cur=0,t0=Date.now();
+var app=document.getElementById('app'),prog=document.getElementById('prog');
+function render(){
+  var p=pages[cur];
+  var nav='';
+  if(p.k==='end'){app.innerHTML=p.html();bindEnd();prog.style.width='100%';return}
+  nav='<div class="err" id="err"></div><div class="nav">'+(cur>0&&p.k!=='intro'?'<button class="btn sec" id="back">قبلی</button>':'')+'<button class="btn" id="next">'+(p.k==='intro'?'شروع':'بعدی')+'</button></div>';
+  app.innerHTML=p.html()+nav;
+  prog.style.width=Math.round(cur/(pages.length-1)*100)+'%';
+  window.scrollTo(0,0);t0=Date.now();
+  document.getElementById('next').onclick=next;
+  var bk=document.getElementById('back');if(bk)bk.onclick=function(){record();cur--;render()};
+}
+function record(){var p=pages[cur],key=p.k+(p.id?'.'+p.id:'');S.sec[key]=(S.sec[key]||0)+Math.round((Date.now()-t0)/1000)}
+function next(){
+  var p=pages[cur],miss=false;
+  p.req.forEach(function(r){var v=get(r);if(v==null||v===''||(Array.isArray(v)&&!v.length))miss=true});
+  var e=document.getElementById('err');
+  if(miss){e.textContent='لطفاً به سؤال‌های بالا که هنوز پاسخ نداده‌اید جواب بدهید.';return}
+  if(p.check){var m=p.check();if(m){e.textContent=m;return}}
+  record();cur++;render()}
+app.addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-val]');if(!b)return;
+  var par=b.parentNode,v=b.getAttribute('data-val');
+  var path=par.getAttribute('data-path'),multi=par.getAttribute('data-multi'),sg=par.getAttribute('data-single');
+  if(path||sg){
+    var was=b.classList.contains('on');
+    [].forEach.call(par.children,function(x){x.classList.remove('on')});
+    if(was){put(path||sg,undefined)}
+    else{put(path||sg,path?parseInt(v,10):v);b.classList.add('on')}}
+  else if(multi){var a=get(multi)||[];var i=a.indexOf(v);var excl=(v==='نمی‌دانم / هیچ‌کدام'||v==='هیچ‌کدام');
+    if(i>-1){a.splice(i,1);b.classList.remove('on')}
+    else{if(excl){a=[];[].forEach.call(par.children,function(x){x.classList.remove('on')})}else{['نمی‌دانم / هیچ‌کدام','هیچ‌کدام'].forEach(function(z){var j=a.indexOf(z);if(j>-1){a.splice(j,1);[].forEach.call(par.children,function(x){if(x.getAttribute('data-val')===z)x.classList.remove('on')})}})}a.push(v);b.classList.add('on')}
+    put(multi,a);
+    if(/\.cat$/.test(multi))put(multi.replace(/\.cat$/,'.catDone'),a.length?1:undefined);
+    if(/\.pers$/.test(multi))put(multi.replace(/\.pers$/,'.persDone'),a.length?1:undefined)}
+});
+app.addEventListener('input',function(ev){var t=ev.target,p=t.getAttribute('data-text');if(p)put(p,t.value.trim())});
+app.addEventListener('change',function(ev){var t=ev.target,p=t.getAttribute('data-sel');if(p)put(p,t.value)});
+function bindEnd(){
+  var out=document.getElementById('out'),msg=document.getElementById('msg');
+  var sub=document.getElementById('sub'),box=document.getElementById('codebox');
+  function showCode(t){sub.textContent=t;box.style.display='block'}
+  if(PREVIEW)showCode('(پیش‌نمایش ادمین: چیزی ثبت نشد)');
+  else if(!window.NSsubmit)showCode('ثبت خودکار ممکن نشد.');
+  else{sub.textContent='در حال ثبت پاسخ…';window.NSsubmit(JSON.parse(JSON.stringify(S))).then(function(ok){if(ok){sub.textContent='پاسخ شما ثبت شد. ممنون! نیازی به فرستادن چیزی نیست.'}else showCode('ثبت خودکار ممکن نشد.')},function(){showCode('ثبت خودکار ممکن نشد.')})}
+  document.getElementById('cp').onclick=function(){out.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(out.value).then(function(){msg.textContent='کپی شد ✓'},function(){msg.textContent=ok?'کپی شد ✓':'کپی نشد؛ متن را دستی انتخاب و کپی کنید.'});else msg.textContent=ok?'کپی شد ✓':'کپی نشد؛ متن را دستی انتخاب و کپی کنید.'};
+  }
+var PREVIEW=false;window.addEventListener('beforeunload',function(e){if(cur>0&&pages[cur]&&pages[cur].k!=='end'){e.preventDefault();e.returnValue=''}});
+window.NSstart=function(pv){PREVIEW=!!pv;build();render()};
+
+})();</script>
+<script src="config.js"></script>
+<script>
+(function(){
+  var API=window.NS_API||'';
+  window.NSsubmit=async function(o){
+    if(!API||API.indexOf('REPLACE')>-1)return false;
+    try{
+      var ctl=new AbortController();var t=setTimeout(function(){ctl.abort()},12000);
+      var r=await fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o),signal:ctl.signal});
+      clearTimeout(t);if(!r.ok)return false;var j=await r.json();return !!j.ok;
+    }catch(e){return false}};
+  window.NSstart(false);
+})();
+</script>
+</body></html>
